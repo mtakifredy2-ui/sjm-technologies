@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SJM Technologies builds modern websites, mobile applications, digital brands and AI solutions.">
+<meta name="theme-color" content="#080d0b">
+<title>SJM Technologies | Innovation. Technology. Future.</title>
+
+<style>
+:root {
+    --black: #080d0b;
+    --panel: #101a15;
+    --green: #16a36a;
+    --gold: #d6b65b;
+    --white: #f5f7f5;
+    --muted: #a4b0a8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,11,.95);
+    border-bottom: 1px solid #24352b;
+    backdrop-filter: blur(12px);
+}
+
+nav {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #117e51;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(ellipse at 80% 40%, #14553655, transparent 50%),
+    linear-gradient(135deg, #080d0b, #101b14);
+}
+
+.hero-content {
+    max-width: 720px;
+    padding: 100px 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.08;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin-bottom: 12px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 320px;
+    border: 1px solid #294634;
+    border-radius: 16px;
+    background:
+    radial-gradient(circle at 50% 50%, #176d45, transparent 65%),
+    #101a15;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.about-visual strong {
+    font-size: 65px;
+    letter-spacing: 5px;
+}
+
+.about-visual span {
+    color: var(--gold);
+}
+
+.about-text h3 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.services-grid,
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.service-card,
+.project-card {
+    background: var(--panel);
+    border: 1px solid #26372d;
+    padding: 30px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.service-card:hover,
+.project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.service-card h3,
+.project-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.service-card p,
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-preview {
+    min-height: 140px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #174d35, #101a15);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.project-tag {
+    display: inline-block;
+    color: var(--green);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.why-section {
+    background: #0d1510;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.why-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid #34483a;
+    border-radius: 6px;
+    padding: 15px;
+    color: white;
+    font: inherit;
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 1px solid var(--green);
+}
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid #26372d;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media (max-width: 760px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #0b120e;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid #26372d;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .about-grid,
+    .services-grid,
+    .portfolio-grid,
+    .why-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+}
+</style>
+ <style>
+#sjm-loader {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.7s ease;
+}
+
+#sjm-loader h1 {
+    font-size: 65px;
+    letter-spacing: 8px;
+    color: #d4af37;
+    margin: 0;
+}
+
+#sjm-loader p {
+    color: #00a86b;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+#sjm-loader .loader-line {
+    width: 140px;
+    height: 3px;
+    background: #222;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+#sjm-loader .loader-line span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #d4af37;
+    animation: sjm-loading 1.2s infinite;
+}
+
+@keyframes sjm-loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(350%); }
+}
+</style>
+</head>
+
+<body>
+
+    <div id="sjm-loader">
+    <h1>SJM</h1>
+    <p>TECHNOLOGIES</p>
+    <div class="loader-line">
+        <span></span>
+    </div>
+</div>
+
+<header>
+<nav class="container">
+    <a href="#home" class="logo">SJM<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+    <div class="eyebrow">WELCOME TO SJM TECHNOLOGIES</div>
+
+    <h1>Building the <span>Digital Future.</span></h1>
+
+    <p>
+        We create modern digital experiences through website
+        development, mobile applications, graphic design
+        and artificial intelligence.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container about-grid">
+
+    <div class="about-visual">
+        <div>
+            <strong>SJM<span>.</span></strong>
+            <p>TECHNOLOGIES</p>
+        </div>
+    </div>
+
+    <div class="about-text">
+        <div class="eyebrow">WHO WE ARE</div>
+        <h3>Technology with a Purpose.</h3>
+
+        <p>
+            SJM Technologies is an emerging technology
+            business focused on building useful digital
+            products and helping businesses grow.
+        </p>
+
+        <p>
+            Our vision is to become a leading technology
+            company in Tanzania and beyond.
+        </p>
+
+        <p>
+            We believe in creativity, innovation,
+            quality and continuous improvement.
+        </p>
+
+        <a href="#contact" class="btn btn-primary">Work With Us</a>
+    </div>
+
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="container">
+
+    <div class="section-heading">
+        <div class="eyebrow">WHAT WE DO</div>
+        <h2>Our <span>Services</span></h2>
+        <p>
+            Digital solutions designed to help individuals
+            and businesses succeed.
+        </p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🌐</div>
+            <h3>Website Development</h3>
+            <p>
+                Modern, responsive websites for businesses,
+                hotels, restaurants and organisations.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Mobile Applications</h3>
+            <p>
+                User-friendly mobile application concepts
+                and solutions for everyday problems.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎨</div>
+            <h3>Graphic Design & Branding</h3>
+            <p>
+                Professional logos, brand identities,
+                posters and digital marketing designs.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🤖</div>
+            <h3>AI & Technology Solutions</h3>
+            <p>
+                Exploring intelligent tools, automation
+                and modern technology solutions.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section class="section why-section">
+<div class="container">
+
+    <div class="section-heading">
+        <div class="eyebrow">OUR VALUES</div>
+        <h2>Why <span>SJM?</span></h2>
+        <p>Our principles guide everything we create.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h3>Innovation</h3>
+            <p>We explore new ideas and better ways to solve problems.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Quality</h3>
+            <p>We aim to deliver thoughtful and reliable work.</p>
+        </div>
+
+        <div class="why-card">
+            <h3>Growth</h3>
+            <p>We believe in learning, improving and building for the future.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section class="section" id="portfolio">
+<div class="container">
+
+    <div class="section-heading">
+        <div class="eyebrow">OUR WORK</div>
+        <h2>Our <span>Portfolio</span></h2>
+        <p>Some of the projects we are developing and exploring.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+        <div class="project-card">
+            <div class="project-preview">HOTEL WEBSITE</div>
+            <h3>Hospitality Website</h3>
+            <p>A modern website concept for a hotel or guest house.</p>
+            <span class="project-tag">WEBSITE DESIGN CONCEPT</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">SJM APP</div>
+            <h3>Mobile Application</h3>
+            <p>A concept for a simple and useful mobile experience.</p>
+            <span class="project-tag">APP DEVELOPMENT CONCEPT</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">BRANDING</div>
+            <h3>Business Identity</h3>
+            <p>A branding concept for a modern business.</p>
+            <span class="project-tag">GRAPHIC DESIGN CONCEPT</span>
+        </div>
+
+        <div class="project-card">
+            <div class="project-preview">AI SOLUTIONS</div>
+            <h3>AI Business Assistant</h3>
+            <p>An exploration of intelligent tools for businesses.</p>
+            <span class="project-tag">AI CONCEPT</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="container">
+
+    <div class="section-heading">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h2>Let's Build <span>Something Great.</span></h2>
+        <p>Have a project or business idea? Contact SJM Technologies.</p>
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+            <h3>Let's talk about your project.</h3>
+            <p>📍 Dar es Salaam, Tanzania</p>
+            <p>📧 <a href="mailto:sjm.technologies.tz@gmail.com">sjm.technologies.tz@gmail.com</a></p>
+            <p>📱 Contact us through WhatsApp.</p>
+            <p>We look forward to hearing from you.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" id="name"
+            placeholder="Your name" required>
+
+            <input type="email" id="email"
+            placeholder="Your email" required>
+
+            <input type="text" id="subject"
+            placeholder="Project subject" required>
+
+            <textarea id="message"
+            placeholder="Tell us about your project..."
+            required></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Send via WhatsApp
+            </button>
+        </form>
+
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>© <span id="year"></span> <strong>SJM Technologies.</strong></p>
+    <p>Innovation. Technology. Future.</p>
+</div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+    const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+document.getElementById("contactForm").addEventListener(
+    "submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value;
+
+        // REPLACE WITH YOUR BUSINESS WHATSAPP NUMBER
+        const phone = "255758080350";
+
+        const text =
+            "Hello SJM Technologies!\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Subject: " + subject + "\n" +
+            "Message: " + message;
+
+        const url = "https://wa.me/" + phone +
+            "?text=" + encodeURIComponent(text);
+
+        window.open(url, "_blank");
+    }
+);
+</script>
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        const loader = document.getElementById("sjm-loader");
+
+        loader.style.opacity = "0";
+        loader.style.pointerEvents = "none";
+
+        setTimeout(function() {
+            loader.remove();
+        }, 700);
+
+    }, 1500);
+});
+</script>
+
+</body>
+</html>
